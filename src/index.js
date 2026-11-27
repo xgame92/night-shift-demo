@@ -68,6 +68,12 @@ export function slugify(text, { separator = DEFAULT_SEPARATOR, maxLength } = {})
     throw new TypeError(`slugify expects separator to be a string, got ${got}`);
   }
 
+  if (maxLength !== undefined && !(Number.isInteger(maxLength) && maxLength >= 0)) {
+    throw new RangeError(
+      `slugify expects maxLength to be a whole number of 0 or more, got ${maxLength}`,
+    );
+  }
+
   const slug = toWords(text).join(separator);
 
   if (maxLength === undefined) {

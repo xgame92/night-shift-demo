@@ -74,6 +74,24 @@ test("keeps a slug that is exactly maxLength long", () => {
   assert.equal(slugify("alpha beta", { maxLength: 10 }), "alpha-beta");
 });
 
+test("rejects a negative maxLength", () => {
+  assert.throws(
+    () => slugify("a b", { maxLength: -1 }),
+    new RangeError("slugify expects maxLength to be a whole number of 0 or more, got -1"),
+  );
+});
+
+test("rejects a fractional maxLength", () => {
+  assert.throws(
+    () => slugify("a b", { maxLength: 2.5 }),
+    new RangeError("slugify expects maxLength to be a whole number of 0 or more, got 2.5"),
+  );
+});
+
+test("allows a maxLength of 0", () => {
+  assert.equal(slugify("a b", { maxLength: 0 }), "");
+});
+
 test("returns an empty string for an empty string", () => {
   assert.equal(slugify(""), "");
 });
