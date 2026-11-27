@@ -35,6 +35,11 @@ test("strips accents across several words", () => {
   assert.equal(slugify("Crème brûlée"), "creme-brulee");
 });
 
+test("keeps digits", () => {
+  assert.equal(slugify("Top 10 tips"), "top-10-tips");
+  assert.equal(slugify("Windows 11 review"), "windows-11-review");
+});
+
 test("supports a custom separator", () => {
   assert.equal(slugify("Hello World", { separator: "_" }), "hello_world");
 });

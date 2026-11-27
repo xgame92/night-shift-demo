@@ -8,7 +8,7 @@ const DEFAULT_SEPARATOR = "-";
 const COMBINING_MARKS = /\p{M}+/gu;
 
 // Anything that should not appear inside a word of the slug.
-const NON_WORD = /[^a-z]+/g;
+const NON_WORD = /[^a-z0-9]+/g;
 
 /**
  * Lowercase the text, split accented characters into base letter plus mark,
