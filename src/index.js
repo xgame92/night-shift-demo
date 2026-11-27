@@ -67,5 +67,8 @@ export function slugify(text, { separator = DEFAULT_SEPARATOR, maxLength } = {})
   if (maxLength === undefined) {
     return slug;
   }
+  if (!Number.isInteger(maxLength) || maxLength < 0) {
+    throw new RangeError("maxLength must be a non-negative integer");
+  }
   return truncate(slug, maxLength, separator);
 }
