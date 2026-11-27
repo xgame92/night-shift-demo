@@ -1,0 +1,16 @@
+{
+  "name": "slugkit",
+  "version": "0.1.0",
+  "description": "Turn any text into a clean, URL-safe slug.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

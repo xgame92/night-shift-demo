@@ -1,0 +1,71 @@
+/**
+ * slugkit: turn any text into a clean, URL-safe slug.
+ */
+
+const DEFAULT_SEPARATOR = "-";
+
+// Combining marks (accents, diacritics) left behind by NFKD normalization.
+const COMBINING_MARKS = /\p{M}+/gu;
+
+// Anything that should not appear inside a word of the slug.
+const NON_WORD = /[^a-z]+/g;
+
+/**
+ * Lowercase the text, split accented characters into base letter plus mark,
+ * and drop the marks. "Café" becomes "cafe".
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function normalize(text) {
+  return text.normalize("NFKD").replace(COMBINING_MARKS, "").toLowerCase();
+}
+
+/**
+ * Split text into the words that make up a slug.
+ *
+ * @param {string} text
+ * @returns {string[]}
+ */
+function toWords(text) {
+  return normalize(text).split(NON_WORD).filter(Boolean);
+}
+
+/**
+ * Cut a slug so it is at most `maxLength` characters long, ending at the last
+ * separator that fits so a word is never split in the middle.
+ *
+ * @param {string} slug
+ * @param {number} maxLength
+ * @param {string} separator
+ * @returns {string}
+ */
+function truncate(slug, maxLength, separator) {
+  if (slug.length <= maxLength) {
+    return slug;
+  }
+  const cut = slug.lastIndexOf(separator, maxLength);
+  return slug.slice(0, Math.max(cut, 0));
+}
+
+/**
+ * Convert text to a slug.
+ *
+ * @param {string} text - The text to convert.
+ * @param {object} [options]
+ * @param {string} [options.separator="-"] - Placed between words.
+ * @param {number} [options.maxLength] - Longest slug to return.
+ * @returns {string}
+ */
+export function slugify(text, { separator = DEFAULT_SEPARATOR, maxLength } = {}) {
+  if (typeof text !== "string") {
+    throw new TypeError("slugify expects a string");
+  }
+
+  const slug = toWords(text).join(separator);
+
+  if (maxLength === undefined) {
+    return slug;
+  }
+  return truncate(slug, maxLength, separator);
+}
