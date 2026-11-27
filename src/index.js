@@ -63,6 +63,11 @@ export function slugify(text, { separator = DEFAULT_SEPARATOR, maxLength } = {})
     throw new TypeError(`slugify expects a string, got ${got}`);
   }
 
+  if (typeof separator !== "string") {
+    const got = separator === null ? "null" : Array.isArray(separator) ? "array" : typeof separator;
+    throw new TypeError(`slugify expects separator to be a string, got ${got}`);
+  }
+
   const slug = toWords(text).join(separator);
 
   if (maxLength === undefined) {
