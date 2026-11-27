@@ -6,6 +6,7 @@
   "main": "src/index.js",
   "exports": "./src/index.js",
   "private": true,
+  "author": "Yiğit Tanrıverdi (https://github.com/xgame92)",
   "license": "MIT",
   "engines": {
     "node": ">=22"
