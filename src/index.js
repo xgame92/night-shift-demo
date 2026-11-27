@@ -59,7 +59,8 @@ function truncate(slug, maxLength, separator) {
  */
 export function slugify(text, { separator = DEFAULT_SEPARATOR, maxLength } = {}) {
   if (typeof text !== "string") {
-    throw new TypeError("slugify expects a string");
+    const got = text === null ? "null" : Array.isArray(text) ? "array" : typeof text;
+    throw new TypeError(`slugify expects a string, got ${got}`);
   }
 
   const slug = toWords(text).join(separator);
