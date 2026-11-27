@@ -43,6 +43,21 @@ test("supports a multi-character separator", () => {
   assert.equal(slugify("Hello big World", { separator: "--" }), "hello--big--world");
 });
 
+test("rejects a non-string separator", () => {
+  assert.throws(
+    () => slugify("a b", { separator: 5 }),
+    new TypeError("slugify expects separator to be a string, got number"),
+  );
+  assert.throws(
+    () => slugify("a b", { separator: null }),
+    new TypeError("slugify expects separator to be a string, got null"),
+  );
+});
+
+test("allows an empty separator", () => {
+  assert.equal(slugify("a b", { separator: "" }), "ab");
+});
+
 test("returns the whole slug when maxLength is large enough", () => {
   assert.equal(slugify("the quick brown fox", { maxLength: 50 }), "the-quick-brown-fox");
 });
