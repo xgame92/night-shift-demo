@@ -24,6 +24,7 @@ function normalize(text) {
     .normalize("NFKD")
     .replace(COMBINING_MARKS, "")
     .toLowerCase()
+    .replace(/['’]/g, "")
     .replace(/[ßæøœłđ]/g, (c) => SPELLED[c]);
 }
 
