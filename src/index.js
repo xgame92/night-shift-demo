@@ -17,8 +17,14 @@ const NON_WORD = /[^a-z0-9]+/g;
  * @param {string} text
  * @returns {string}
  */
+const SPELLED = { ß: "ss", æ: "ae", ø: "o", œ: "oe", ł: "l", đ: "d" };
+
 function normalize(text) {
-  return text.normalize("NFKD").replace(COMBINING_MARKS, "").toLowerCase();
+  return text
+    .normalize("NFKD")
+    .replace(COMBINING_MARKS, "")
+    .toLowerCase()
+    .replace(/[ßæøœłđ]/g, (c) => SPELLED[c]);
 }
 
 /**
